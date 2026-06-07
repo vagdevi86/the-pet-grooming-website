@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FurEver Fresh - Premium Pet Grooming Hyderabad</title>
+    <style>
+        /* --- Color Palette & Core Styles --- */
+        :root {
+            --sky-blue: #B3E5FC;
+            --soft-pink: #F8BBD0;
+            --cream: #FFFDE7;
+            --off-white: #F9FBE7;
+            --aquamarine: #B2EBF2;
+            --mint-green: #C8E6C9;
+            --dark-text: #2C3E50;
+            --bright-coral: #FF6B6B;
+            --vibrant-blue: #00B0FF;
+            --sunny-yellow: #FFEE58;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--dark-text);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--off-white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 1.15rem;
+            color: #34495E;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* --- Custom Keyframe Animations --- */
+        @keyframes floatEffect {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes swingBadge {
+            0% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+            100% { transform: rotate(-5deg); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes bubbleDrift {
+            0% { transform: translateY(10px) translateX(0px); opacity: 0.6; }
+            50% { transform: translateY(-20px) translateX(10px); opacity: 1; }
+            100% { transform: translateY(-40px) translateX(-5px); opacity: 0; }
+        }
+
+        @keyframes pulseBtn {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 107, 107, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: #ffffff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            border-bottom: 4px wavy var(--soft-pink);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-paw {
+            display: inline-block;
+            animation: floatEffect 3s ease-in-out infinite;
+        }
+
+        .logo .highlight {
+            color: var(--bright-coral);
+            background: linear-gradient(180deg,transparent 65%, var(--sunny-yellow) 65%);
+        }
+
+        nav a {
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: var(--bright-coral);
+            transform: scale(1.15) translateY(-2px);
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            background: linear-gradient(135deg, var(--cream), #FFF9C4);
+            padding: 120px 20px;
+            text-align: center;
+            border-radius: 0 0 80px 80px;
+            position: relative;
+            overflow: hidden;
+            animation: popIn 0.8s ease-out;
+        }
+
+        .badge {
+            background-color: var(--bright-coral);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: swingBadge 4s ease-in-out infinite;
+        }
+
+        #hero h1 {
+            font-size: 3.8rem;
+            line-height: 1.2;
+            color: #1A252F;
+        }
+
+        .pop-color {
+            color: var(--vibrant-blue);
+            text-shadow: 2px 2px 0px #fff, 4px 4px 0px var(--sky-blue);
+        }
+
+        .hero-subtitle {
+            max-width: 750px;
+            margin: 25px auto 45px auto;
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        .hero-buttons .btn-primary {
+            background-color: var(--bright-coral);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            display: inline-block;
+            transition: transform 0.2s;
+            animation: pulseBtn 2s infinite;
+        }
+
+        .hero-buttons .btn-primary:hover {
+            transform: scale(1.08);
+        }
+
+        .hero-buttons .btn-secondary {
+            background-color: #ffffff;
+            padding: 18px 36px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: inline-block;
+            border: 3px solid var(--sky-blue);
+            transition: all 0.3s;
+        }
+
+        .hero-buttons .btn-secondary:hover {
+            background-color: var(--sky-blue);
+            transform: translateY(-3px);
+        }
+
+        .bubble-decoration {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: bubbleDrift 4s infinite ease-in-out;
+        }
+
+        /* --- Purpose Section --- */
+        #purpose {
+            background-color: var(--aquamarine);
+            border-radius: 60px;
+            margin: 50px 20px;
+            box-shadow: 0 15px 0px var(--sky-blue);
+        }
+
+        .section-lead {
+            max-width: 850px;
+            margin: 0 auto 60px auto;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .purpose-grid {
+            display: flex;
+            gap: 35px;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .purpose-card {
+            background: #ffffff;
+            padding: 45px 35px;
+            border-radius: 35px;
+            flex: 1;
+            min-width: 290px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            text-align: left;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid transparent;
+        }
+
+        .purpose-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            border-color: var(--bright-coral);
+        }
+
+        .purpose-card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: floatEffect 4s ease-in-out infinite;
+        }
+
+        /* --- Pet Grooming Services --- */
+        #petsgrooming {
+            background-color: var(--sky-blue);
+            border-radius: 60px;
+            margin: 50px 20px;
+            box-shadow: 0 15px 0px #90CAF9;
+        }
+
+        .services-wrapper {
+            display: flex;
+            gap: 45px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .service-box {
+            background: #ffffff;
+            padding: 45px;
+            border-radius: 40px;
+            flex: 1;
+            max-width: 500px;
+            min-width: 310px;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .service-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-box.featured {
+            border: 4px dashed var(--bright-coral);
+            background-color: #FFFDE7;
+            transform: scale(1.03);
+        }
+
+        .price-tag {
+            position: absolute;
+            top: -15px;
+            right: 25px;
+            background-color: var(--mint-green);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 800;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .price-tag.best-value {
+            background-color: var(--bright-coral);
+            color: white;
+        }
+
+        .service-desc {
+            font-style: italic;
+            margin-bottom: 30px;
+            color: #7F8C8D;
+            font-weight: 600;
+        }
+
+        .service-box ul {
+            list-style: none;
+        }
+
+        .service-box ul li {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- About Section (Updated from Features) --- */
+        #about {
+            background-color: #ffffff;
+            border-radius: 60px;
+            margin: 50px 20px;
+            box-shadow: 0 15px 0px var(--mint-green);
+        }
+
+        .about-layout {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--bright-coral);
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-highlights {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .about-badge {
+            background-color: var(--cream);
+            padding: 15px 25px;
+            border-radius: 25px;
+            border: 2px dashed var(--vibrant-blue);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- Testimonials Section --- */
+        #testimonials {
+            background-color: var(--soft-pink);
+            border-radius: 60px;
+            margin: 50px 20px;
+            box-shadow: 0 15px 0px #F48FB1;
+        }
+
+        .testimonial-slider {
+            display: flex;
+            gap: 35px;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 35px;
+            flex: 1;
+            min-width: 230px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            border: 3px solid #FFEDF3;
+            transition: transform 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: scale(1.03);
+        }
+
+        .stars {
+            color: #FFD600;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .review {
+            font-style: italic;
+            margin-bottom: 25px;
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+
+        .reviewer-info strong {
+            display: block;
+            font-size: 1.2rem;
+            color: var(--bright-coral);
+        }
+
+        /* --- CTA & Contact Section --- */
+        #cta {
+            background: linear-gradient(135deg, var(--vibrant-blue), var(--soft-pink), var(--sunny-yellow));
+            background-size: 200% 200%;
+            animation: gradientShift 10s ease infinite;
+            border-radius: 60px;
+            padding: 80px 40px;
+            text-align: center;
+            margin: 60px 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        #cta h2 {
+            font-size: 2.8rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+        }
+
+        #cta p {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .cta-buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin: 45px 0;
+        }
+
+        .cta-btn {
+            text-decoration: none;
+            padding: 18px 36px;
+            border-radius: 40px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+        }
+
+        .store-btn { background-color: #ffffff; color: var(--dark-text); }
+        .whatsapp-btn { background-color: #25D366; color: white; }
+        .instagram-btn { background-color: #E1306C; color: white; }
+        .instagram-btn * { color: white; }
+        .whatsapp-btn * { color: white; }
+
+        .contact-details {
+            margin-top: 40px;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px 50px;
+            border-radius: 30px;
+            display: inline-block;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 3px dashed var(--bright-coral);
+        }
+
+        .contact-details p {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            color: var(--dark-text);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #ffffff;
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 6px wavy var(--sky-blue);
+        }
+
+        .footer-links {
+            margin-top: 20px;
+        }
+
+        .footer-links a {
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #7F8C8D;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--bright-coral);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="logo">
+            <span class="logo-paw">🐾</span> FurEver <span class="highlight">Fresh</span>
+        </div>
+        <nav>
+            <a href="#hero">Home</a>
+            <a href="#purpose">Our Heart</a>
+            <a href="#petsgrooming">Services</a>
+            <a href="#about">About Us</a>
+            <a href="#testimonials">Happy Tails</a>
+            <a href="#cta">Say Hello</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <div id="hero">
+        <!-- Floating Animated Background Decorative Bubbles -->
+        <div class="bubble-decoration" style="top: 15%; left: 10%; animation-delay: 0s;">🫧</div>
+        <div class="bubble-decoration" style="top: 70%; left: 85%; animation-delay: 1s;">🫧</div>
+        <div class="bubble-decoration" style="top: 40%; left: 75%; animation-delay: 2s;">🫧</div>
+        
+        <span class="badge">✨ Love is in the Hair</span>
+        <h1>Busy Schedule? <br>Leave the <span class="pop-color">Splish-Splash</span> to Us!</h1>
+        <p class="hero-subtitle">
+            We get it—life gets hectic, but your pet’s spa day shouldn't have to wait. 
+            Get professional, loving pet grooming at friendly prices that will make you (and your wallet) wag!
+        </p>
+        <div class="hero-buttons">
+            <a href="#cta" class="btn-primary">Book a Spa Day 🐾</a>
+            <a href="#petsgrooming" class="btn-secondary">See Pricing</a>
+        </div>
+    </div>
+
+    <!-- Our Purpose Section -->
+    <div id="purpose">
+        <div class="container text-center">
+            <h2>Where Cuddles Meet Clean 💖</h2>
+            <p class="section-lead">
+                Our mission is simple: to keep pets healthy, happy, and smelling like a dream. 
+                We strive to create a safe, welcoming environment where every fur-baby receives the undivided love and gentle care they deserve.
+            </p>
+            
+            <div class="purpose-grid">
+                <div class="purpose-card">
+                    <div class="icon">🧼</div>
+                    <h3>Stress-Free Environment</h3>
+                    <p>No loud noises or cold cages. Just soft music, soothing lavender aromatherapy, and slow, patient hands.</p>
+                </div>
+                <div class="purpose-card">
+                    <div class="icon">🩺</div>
+                    <h3>Health-First Check</h3>
+                    <p>Every bath includes a complimentary 5-point check for skin irritations, lumps, mats, and pests. Safety is always our baseline.</p>
+                </div>
+                <div class="purpose-card">
+                    <div class="icon">🥖</div>
+                    <h3>Endless Treats & Love</h3>
+                    <p>Grooming can be scary, so we use positive reinforcement! Delicious, healthy treats are given liberally to keep spirits high.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pet Grooming Services -->
+    <div id="petsgrooming">
+        <div class="container">
+            <div class="text-center">
+                <h2>Our Pamper Menus 👑</h2>
+                <p class="section-lead">Professional, premium care tailored to your best friend's specific coat and needs—without the luxury price tag.</p>
+            </div>
+
+            <div class="services-wrapper">
+                <!-- Package 1 -->
+                <div class="service-box">
+                    <span class="price-tag">Affordable</span>
+                    <h3>The Quick Spritz & Refresh</h3>
+                    <p class="service-desc">Perfect for busy weeks when they just need a good, clean scrub.</p>
+                    <ul>
+                        <li>🌿 Warm-water organic shampoo bath</li>
+                        <li>💨 Gentle blow dry & brush out</li>
+                        <li>💅 Nail trimming & paw pad care</li>
+                        <li>👃 Signature "FurEver Fresh" scent spritz</li>
+                    </ul>
+                </div>
+
+                <!-- Package 2 -->
+                <div class="service-box featured">
+                    <span class="price-tag best-value">Most Popular</span>
+                    <h3>The Royal Spa Treatment</h3>
+                    <p class="service-desc">Our ultimate deep clean and haircut package for looking and feeling their best.</p>
+                    <ul>
+                        <li>✨ Everything included in the Quick Spritz</li>
+                        <li>✂️ Custom breed styling, trim, or de-shedding</li>
+                        <li>👂 Soothing ear cleaning</li>
+                        <li>🪥 Blueberry facial massage & teeth brushing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <div id="about" class="container">
+        <div class="text-center">
+            <h2>Our Story 📖</h2>
+        </div>
+        <div class="about-layout">
+            <div class="about-text">
+                <h3>Striving For Happy Tails Since 2011</h3>
+                <p>
+                    Our store was established in 2011 and has been evolving and striving ever since. Our sole purpose is to provide unmatched care and attention to your little furballs at an affordable price. 
+                </p>
+                <p>
+                    We are proud to house many professional groomers who are deeply passionate about pets and dedicated to providing them with the absolute best care possible. To us, your pet isn't just a client—they are family!
+                </p>
+                <div class="about-highlights">
+                    <div class="about-badge">🌱 15+ Years Experience</div>
+                    <div class="about-badge">❤️ Pure Passionate Care</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <div id="testimonials">
+        <div class="container">
+            <div class="text-center">
+                <h2>Happy Tails & Grateful Wags 🐶🐱🦜🐹</h2>
+            </div>
+            
+            <div class="testimonial-slider">
+                <!-- Sarah K -->
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review">"My dog always comes back happy and looking great! The staff is so caring and professional."</p>
+                    <div class="reviewer-info">
+                        <strong>Sarah K.</strong>
+                    </div>
+                </div>
+
+                <!-- John D -->
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review">"My cat usually hates being bathed, but she loves the groomers here."</p>
+                    <div class="reviewer-info">
+                        <strong>John D.</strong>
+                    </div>
+                </div>
+
+                <!-- Lauren S -->
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review">"My parrot never wants to leave the grooming table!"</p>
+                    <div class="reviewer-info">
+                        <strong>Lauren S.</strong>
+                    </div>
+                </div>
+
+                <!-- Mike R -->
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="review">"Affordable, kind, my hamster looks amazing when we leave."</p>
+                    <div class="reviewer-info">
+                        <strong>Mike R.</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA & Contact Section -->
+    <div id="cta">
+        <h2>Ready to Book a Happy Spa Day?</h2>
+        <p style="margin-bottom: 20px;">Pick whichever way is easiest for you! We can't wait to cuddle your furry best friend.</p>
+        
+        <div class="cta-buttons-container">
+            <a href="https://maps.google.com" target="_blank" class="cta-btn store-btn">
+                <span>📍</span> Visit Our Cozy Store
+            </a>
+            <a href="https://wa.me/" target="_blank" class="cta-btn whatsapp-btn">
+                <span>💬</span> Chat on WhatsApp
+            </a>
+            <a href="https://instagram.com" target="_blank" class="cta-btn instagram-btn">
+                <span>📸</span> Follow Our Instagram
+            </a>
+        </div>
+
+        <div class="contact-details">
+            <p>🏠 <strong>Find us at:</strong> Hyderabad, India</p>
+            <p>📧 <strong>Email us:</strong> contact@FurEverFresh.com</p>
+            <p>⏰ <strong>Hours:</strong> Tue - Sun: 9:00 AM - 6:00 PM (Closed Mondays)</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 FurEver Fresh Pet Grooming. Made with 💖 and plenty of belly rubs.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a> | 
+            <a href="#">Terms of Service</a> | 
+            <a href="library.html">Resource Library</a>
+        </div>
+    </footer>
+
+</body>
+</html>
